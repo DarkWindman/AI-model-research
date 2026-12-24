@@ -1,0 +1,348 @@
+\documentclass{zkdl-presentation-template}
+
+\title[ZKP]{\textbf{Моделювання в умовах обмежених даних}}
+\date{23.10.2026}
+\author[]{Ілля Мельник ФІ-52ф}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\pgfplotsset{compat=1.16}
+\graphicspath{{images/}{../images/}}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\br}{\operatorname{br}}
+\newcommand{\had}{\mathbin{\odot}}
+% --- Математичні команди ---
+\newcommand{\bin}{\{0,1\}}                    % {0,1}
+\newcommand{\getsr}{\xleftarrow{\$}}          % рівномірно випадковий вибір
+\newcommand{\Adv}{\mathsf{Adv}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cK}{\mathcal{K}}
+
+\deftranslation[to=ukrainian]{Definition}{Означення}
+\deftranslation[to=ukrainian]{Theorem}{Теорема}
+\deftranslation[to=ukrainian]{Lemma}{Лема}
+\deftranslation[to=ukrainian]{Corollary}{Наслідок}
+\deftranslation[to=ukrainian]{Example}{Приклад}
+\deftranslation[to=ukrainian]{Proof}{Доведення}
+
+% Короткі назви секцій зберігають компактну навігацію оригінальної теми.
+\setbeamertemplate{footline}{%
+  \hfill\normalfont\sffamily\scriptsize%
+  \insertframenumber\,/\,\inserttotalframenumber\hspace{0.025\paperwidth}\vspace{2pt}}
+\setlength{\emergencystretch}{1em}
+
+\begin{document}
+
+{\setbeamertemplate{footline}{}\frame{\titlepage}}
+
+%================================================
+\section{Проблематика}
+%================================================
+
+\begin{frame}{Стандартна побудова моделі}
+%\begin{figure}
+%фото приклад того, як будуються модель за умови що всього достатньо. Має бути компонента дані, щоб до цього якраз послатися.
+%\end{figure}
+Будівельні блоки:
+\begin{itemize}
+    \item Достатній масив даних
+    \item ....
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Проблеми малої вибірки даних}
+    \begin{enumerate}
+    \item Модель вивчає конкретні приклади та запамʼятовує їх шуми
+    \item Велика залежність моделі від конкретних даних для навчання
+    \item Складність оцінки якості моделі
+    \item Проблема розділення даних для навчання та тестування
+\end{enumerate}
+\end{frame}
+
+%================================================
+\section{Класифікація підходів}
+%================================================
+
+% (K)
+\begin{frame}{Існуючі методи}
+    % написати за якими критеріями можна, словами чому власне за зовнішнім ресурсом було обрано
+\end{frame}
+
+
+\begin{frame}{Розглянуті підходи}
+    % вписати 8 підходів і далі по кожному, що за метод. + та - і висновок де використовувати
+\end{frame}
+
+%================================================
+\section{Експериментальна перевірка}
+%================================================
+
+% (M)
+\begin{frame}{Класичні атаки на геш-функції}
+\begin{definition}[стійкість до пошуку прообразу, Pre]
+    Геш-функція $\mathsf{H}$ є стійкою до пошуку випадкового прообразу, якщо
+    для довільного супротивника $\cA$ ймовірність
+    \begin{multline*}
+        \Adv^{\mathrm{Pre}[m]}_{\mathsf{H}}(\cA) =
+        \Pr\bigl[\, M \getsr \bin^{m};\;\\ Y \gets \mathsf{H}(M);\;
+                 M' \getsr \cA(Y) \;:\; \mathsf{H}(M') = Y \,\bigr]
+    \end{multline*}
+    є нехтовною.
+\end{definition}
+\end{frame}
+\begin{frame}{Класичні атаки на геш-функції}
+    \begin{definition}[стійкість до пошуку другого прообразу, Sec]
+    Геш-функція $\mathsf{H}$ є стійкою до пошуку другого прообразу, якщо для
+    довільного супротивника $\cA$ ймовірність
+    \begin{multline*}
+        \Adv^{\mathrm{Sec}[m]}_{\mathsf{H}}(\cA) =
+        \Pr\bigl[\, M \getsr \bin^{m};\;\\ M' \getsr \cA(M)
+                 \;:\; (M \neq M') \wedge (\mathsf{H}(M) = \mathsf{H}(M')) \,\bigr]
+    \end{multline*}
+    є нехтовною.
+\end{definition}
+\end{frame}
+\begin{frame}{Класичні атаки на геш-функції}
+    \begin{definition}[стійкість до пошуку колізій, Coll]
+    Геш-функція $\mathsf{H}$ є стійкою до пошуку колізій, якщо для довільного
+    супротивника $\cA$ ймовірність
+    \begin{align*}
+        \Adv^{\mathrm{Coll}}_{\mathsf{H}}(\cA) =
+        \Pr\bigl[\, (M, M') \getsr \cA()
+                 \;:\; (M \neq M') \wedge (\mathsf{H}(M) = \mathsf{H}(M')) \,\bigr]
+    \end{align*}
+    є нехтовною.
+\end{definition}
+\end{frame}
+
+% (M, K)
+\begin{frame}{Генеричні вартості атак}
+    \begin{center}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{@{}l c c@{}}
+        \hline
+        \textbf{Задача} & \textbf{Класично} & \textbf{Квантово} \\
+        \hline
+        Preimage        & $2^{n}$   & $2^{n/2}$ \\[-0.6em]
+                        & {\scriptsize перебір} & {\scriptsize Grover} \\
+        Second preimage & $2^{n}$   & $2^{n/2}$ \\[-0.6em]
+                        & {\scriptsize перебір} & {\scriptsize Grover} \\
+        Collision         & $2^{n/2}$ & $2^{n/3}$ \\[-0.6em]
+                        & {\scriptsize парадокс дн} & {\scriptsize BHT} \\
+        \hline
+    \end{tabular}
+    \end{center}
+
+    \vspace{0.5em}
+    {\small $n$ --- довжина дайджесту в бітах; вартість у кількості обчислень геш-функції.}
+\end{frame}
+
+% (K)
+\begin{frame}{Квантові означення}
+    % - моделі супротивника: класичні запити чи суперпозиція
+    % - quantum rigidity
+    % - collapsing: дві гри (вимірюють прообраз чи ні)
+    % - що відомо для sponge, що лишається гіпотезою
+\end{frame}
+
+% (M)
+\begin{frame}{Indistinguishability та indifferentiability}
+    % - два означення з definitions.tex
+    % - різниця: один інтерфейс проти двох (конструкція + публічний примітив)
+    % - симулятор в ідеальному світі
+    % - рисунок: реальний світ / ідеальний світ
+\end{frame}
+
+% (K, M)
+\begin{frame}{Як властивості пов'язані між собою}
+    % діаграма зі стрілками:
+    % - Coll => Sec
+    % - Sec => Pre (лише за суттєвого стиснення)
+    % - Indifferentiability => Coll, Sec, Pre (до межі доведення)
+    % - Indifferentiability => немає length extension
+    % - Collapsing => Coll (квантово)
+    % - референс: діаграма імплікацій у Rogaway--Shrimpton
+\end{frame}
+
+% (M)
+\begin{frame}{Length extension}
+    % - за H(M) і |M| обчислити H(M || pad || S), не знаючи M
+    % - ламає MAC виду H(K || M), три класичні властивості при цьому цілі
+    % - захист: прихована частина стану, окрема фіналізація, HMAC
+    % - приклад із блокчейну
+    % - у вимогах NGCC цей аналіз обов'язковий
+\end{frame}
+
+
+%================================================
+\section[Конструкції]{Як будують геш-функції}
+%================================================
+
+% (M)
+\begin{frame}{Режими: Merkle--Damg\aa rd і sponge}
+    % - MD: ітерація compression function (SHA-2, SM3)
+    % - sponge: перестановка, rate і capacity (SHA-3)
+    % - sponge з capacity c: стійкість лише до 2^(c/2)
+    % - дві схеми поруч
+\end{frame}
+
+% (M)
+\begin{frame}{Feed-forward sponge}
+    % - capacity до перестановки додається до стану після неї
+    % - прообраз: з c/2 до min{c, h}
+    % - другий прообраз: min{h, c - log2(l)}, звідси c = h + 64
+    % - схема Sponge-F (Guo та ін., ePrint 2025/1006)
+\end{frame}
+
+% (M)
+\begin{frame}{Будівельні блоки}
+    % - публічна перестановка; блоковий шифр; потоковий шифр або PRNG
+    % - раундові стилі: ARX, AES-подібні, chi-подібні, S-box SPN
+    % - вихід: фіксований дайджест або XOF
+    % - по одному кандидату NGCC на кожен блок
+\end{frame}
+
+
+%================================================
+\section[ZK]{ZK-friendly геш-функції}
+%================================================
+
+% (M)
+\begin{frame}{Навіщо окремі геші для ZK}
+    % - у схемі доведення вартість визначають множення над полем
+    % - бітові геші (SHA-2, SHA-3) там дуже дорогі
+    % - приклади: MiMC, Poseidon, Rescue, Anemoi, Monolith
+    % - порівняння кількості constraints
+\end{frame}
+
+% (M)
+\begin{frame}{Чотири типи ZK-friendly гешів}
+    % - I: малий степінь раунду (Poseidon, GMiMC)
+    % - II: еквівалентне подання малого степеня (Rescue, Anemoi, Griffin)
+    % - III: розбиття і таблиці (Reinforced Concrete, Monolith, Tip5)
+    % - IV: символ степеневого лишку (Grendel, Polocolo)
+    % - джерело: SoK, ePrint 2026/1931
+    % - усно: типи не взаємовиключні, є гібриди
+\end{frame}
+
+% (M)
+\begin{frame}{Безпека ZK-гешів: задача CICO}
+    % - означення CICO з definitions.tex
+    % - прообраз і колізія для sponge зводяться до CICO
+    % - основна загроза: алгебраїчні атаки
+\end{frame}
+
+
+%================================================
+\section[NGCC]{Китайський конкурс NGCC}
+%================================================
+
+\begin{frame}{Вимоги до кандидатів}
+    % - дайджести 512 і 1024 обов'язково, 768 за бажанням
+    % - повідомлення до 2^64 - 1 біт
+    % - колізії >= h/2; прообраз і другий прообраз >= h
+    % - квантові атаки не дешевші за генеричні
+    % - обов'язково: статистичні тести, аналіз length extension
+    % - усно: вимога h біт для другого прообразу визначила дизайн більшості
+\end{frame}
+
+\begin{frame}{Учасники: 35 кандидатів}
+    % - 25 на публічній перестановці, з них 16 feed-forward sponge [?]
+    % - 10 інших: MD і HAIFA, JH, дерево, потокові, Cayley [?]
+    % - кілька команд подали по 3--5 схем
+    % - діаграма розподілу за режимами
+\end{frame}
+
+\begin{frame}{Результати: зламані дизайни}
+    % - підтверджені атаки на дизайн: AXIS, CHAMP, uHash, JuziHash, MoFang,
+    %   Neulaser, QSH, CHIME [?]
+    % - причини: довгі повідомлення і другий прообраз, вади примітива,
+    %   слабкі моделі безпеки
+    % - 2--3 найяскравіші приклади "схема -> причина"
+\end{frame}
+
+\begin{frame}{Результати: хто тримається}
+    % - без жодної знахідки: XRH-1, XRH-2, Thunder [?]
+    % - лише зауваження до реалізації: Dragon, Duet, Litchi, Vedak, Wish [?]
+    % - відсутність знахідки не є доказом стійкості
+\end{frame}
+
+\begin{frame}{Що заявляють понад три властивості}
+    % - indifferentiability як головний claim: C Hash, Thunder
+    % - collapsing: MasterCube
+    % - XOF як окремий об'єкт безпеки: Thunder
+    % - сильніші означення прообразу: Dragon, Neulaser
+    % - усно: цікаве формулювання не означає стійкої схеми
+\end{frame}
+
+\begin{frame}{Чи є серед кандидатів ZK-friendly}
+    % - жоден із 35 не належить до чотирьох типів
+    % - CHAMP і Neulaser над простим полем, але обидва зламані
+    % - найближчі за числом множень: Megascon, MasterCube, ZC, CHIME
+    % - причина: цілі NGCC і ZK-гешів майже не перетинаються
+\end{frame}
+
+
+%================================================
+\section[Висновки]{Висновки та питання}
+%================================================
+
+\begin{frame}{Висновки}
+    % - три класичні властивості лишаються ядром, але їх уже недостатньо
+    % - вимога h біт для другого прообразу зробила feed-forward sponge стандартом
+    % - нетипові режими зламали швидше за sponge-подібні
+    % - ZK-friendly геші: окрема гілка зі своєю задачею CICO
+\end{frame}
+
+\begin{frame}{Питання для обговорення}
+    % - чи достатньо indifferentiability як єдиної цільової властивості?
+    % - чи потрібна універсальному стандарту дружність до ZK?
+    % - наскільки довіряти результатам AI-криптоаналізу кандидатів?
+\end{frame}
+
+
+\begin{frame}{Джерела}
+    % insert NSIS competition
+
+    \medskip
+    \textbf{Project Nayuki.}
+    \emph{Number-Theoretic Transform (Integer DFT)}.
+    \href{https://www.nayuki.io/page/number-theoretic-transform-integer-dft}
+    {Online tutorial}.
+
+    \medskip
+    \textbf{Marco Bodrato.}
+    \emph{Towards Optimal Toom-Cook Multiplication for Univariate
+    and Multivariate Polynomials in Characteristic 2 and 0}.
+    WAIFI 2007, LNCS 4547, pp.~116--133.
+    \href{http://www.bodrato.it/papers/Madrid2007-Toom-Cook-inGF2x.pdf}
+    {PDF}.
+
+    \medskip
+    \textbf{P. Ravi, A. Chattopadhyay, J. P. D'Anvers, A. Baksi.}
+    \emph{Side-channel and Fault-injection Attacks over Lattice-based
+    Post-quantum Schemes (Kyber, Dilithium): Survey and New Results},
+    2022.
+    \href{https://eprint.iacr.org/2022/737}{ePrint 2022/737}.
+
+    \medskip
+    \textbf{Donald E. Knuth.}
+    \emph{The Art of Computer Programming.
+    Vol.~2: Seminumerical Algorithms}.
+    Addison-Wesley.
+    
+    \medskip
+    \textbf{Stanford Edu}
+    \emph{Convolution Theorem}.
+    Addison-Wesley.
+    \href{https://ccrma.stanford.edu/~jos/mdft/Convolution_Theorem.html}{Convolution Theorem}
+    \end{frame}
+
+\end{document}
